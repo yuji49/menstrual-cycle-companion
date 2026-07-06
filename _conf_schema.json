@@ -1,0 +1,203 @@
+{
+  "enable_silent_capture": {
+    "description": "启用静默意图捕捉",
+    "type": "bool",
+    "default": true,
+    "hint": "仅当消息同时命中词库且带有明确信号时才录入（如「姨妈来了」「好痛」）。单纯提到「姨妈/经期」不会弹「已录入」。经期进行中（含 /经期开始 后）不再重复录入，直到 /经期结束 或说「走了/结束了」"
+  },
+  "custom_keywords": {
+    "description": "自定义触发词库",
+    "type": "list",
+    "default": ["姨妈", "大姨妈", "特殊期", "来事了", "例假", "MC"],
+    "hint": "每行一个词。须与明确信号配合才录入，例如「姨妈来了」「例假好痛」。仅说「今天姨妈好烦」不会录入"
+  },
+  "semantic_threshold": {
+    "description": "语义相关性阈值",
+    "type": "float",
+    "default": 0.72,
+    "hint": "0-1，越高越严格。仅在上面的词库命中后才会做二次判断，过滤无关语境"
+  },
+  "enable_implicit_cycle_context": {
+    "description": "启用隐性周期背景注入",
+    "type": "bool",
+    "default": true,
+    "hint": "每次对话前向模型注入隐性标签：「今天是经期第X天」、上一周期症状档案、阶段语气/动作库。不弹窗、不强行播报。NSFW 是否限制由 Enable_NSFW_Lock 单独控制，此处不强制"
+  },
+  "health_check_disclaimer": {
+    "description": "赛博会诊免责声明（仅本页展示）",
+    "type": "string",
+    "default": "赛博会诊，仅供娱乐，请务必谨遵医嘱。",
+    "obvious_hint": true,
+    "hint": "⚠️ 此声明只在插件配置页和 Dashboard 展示，绝不会注入 AI 对话、不会出现在聊天里"
+  },
+  "record_panel_hint": {
+    "description": "📅 手动录入经期与身体状态",
+    "type": "string",
+    "default": "在下方添加「经期记录」「每日状态」条目，点击保存配置即可写入数据库。日期格式：2026-07-02。若 WebUI 插件详情里有「周期录入」页面，可打开日历可视化录入。",
+    "obvious_hint": true
+  },
+  "record_user_id": {
+    "description": "手动录入数据归属用户 ID",
+    "type": "string",
+    "default": "default",
+    "hint": "个人单机保持 default 即可（聊天指令与配置面板共用此 ID）。开启多用户后填 platform:sender_id"
+  },
+  "manual_period_entries": {
+    "description": "手动录入经期（起止日期）",
+    "type": "template_list",
+    "hint": "保存配置后自动同步到数据库。此处仅显示你手动添加的行，聊天自动记录的数据请用 /经期列表 查看；修正错误请用 /修改经期",
+    "templates": {
+      "period_span": {
+        "name": "经期记录",
+        "display_item": "start_date",
+        "items": {
+          "start_date": {
+            "description": "开始日期",
+            "type": "string",
+            "default": "",
+            "hint": "YYYY-MM-DD"
+          },
+          "end_date": {
+            "description": "结束日期",
+            "type": "string",
+            "default": "",
+            "hint": "YYYY-MM-DD，进行中可留空"
+          }
+        }
+      }
+    }
+  },
+  "manual_daily_entries": {
+    "description": "手动录入每日身体状态",
+    "type": "template_list",
+    "hint": "保存配置后自动同步到数据库",
+    "templates": {
+      "daily_status": {
+        "name": "每日状态",
+        "display_item": "record_date",
+        "items": {
+          "record_date": {
+            "description": "日期",
+            "type": "string",
+            "default": "",
+            "hint": "YYYY-MM-DD"
+          },
+          "flow": {
+            "description": "流量",
+            "type": "string",
+            "default": "",
+            "options": ["", "量少", "正常", "量多"]
+          },
+          "pain_level": {
+            "description": "痛经程度 0-10",
+            "type": "int",
+            "default": 0
+          },
+          "medication": {
+            "description": "用药",
+            "type": "string",
+            "default": ""
+          },
+          "notes": {
+            "description": "备注",
+            "type": "string",
+            "default": ""
+          }
+        }
+      }
+    }
+  },
+  "enable_proactive_health_check": {
+    "description": "启用主动赛博问诊（融入日常聊天）",
+    "type": "bool",
+    "default": false,
+    "hint": "开启后 AI 会在你正常聊天时自然带一句关心，不会单独发推送。关闭后：你主动问健康问题时仍可回答"
+  },
+  "variance_alert_threshold": {
+    "description": "周期异常方差阈值（天）",
+    "type": "float",
+    "default": 7.0,
+    "hint": "周期标准差超过此值时，主动问诊模式下触发异常关心"
+  },
+  "enable_semantic_guard": {
+    "description": "启用语义级情境拦截",
+    "type": "bool",
+    "default": true,
+    "hint": "自行决定是否开启。开启后，AI 会在你提及疑似危险饮食/行为时自然劝阻；关闭后不做任何拦截"
+  },
+  "enable_pms_shield": {
+    "description": "启用 PMS 情绪护盾",
+    "type": "bool",
+    "default": true,
+    "hint": "经前 3-5 天自动拉满情绪包容度"
+  },
+  "pms_days_before": {
+    "description": "PMS 窗口天数（经前几天）",
+    "type": "int",
+    "default": 4,
+    "hint": "经前 N 天进入 PMS 护盾模式"
+  },
+  "enable_nsfw_lock": {
+    "description": "Enable_NSFW_Lock（经期亲密互动熔断）",
+    "type": "bool",
+    "default": false,
+    "hint": "默认关闭，一切以用户意愿为准。仅当你明确不想在经期与 AI 进行 NSFW 互动时再开启；开启后才会温和降级为抱睡、揉肚子等纯爱护理。未开启时任何阶段（含第1-2天）都不会强制拒绝"
+  },
+  "nsfw_fallback_mode": {
+    "description": "NSFW 降级模式描述",
+    "type": "string",
+    "default": "恒温抱睡、揉肚子、纯爱护理",
+    "hint": "熔断时引导 AI 转向的温和互动方式"
+  },
+  "enable_multi_user": {
+    "description": "启用多用户数据隔离",
+    "type": "bool",
+    "default": false,
+    "hint": "推广部署时开启：按「平台+用户 ID」隔离各用户数据。个人单机使用可关闭"
+  },
+  "enable_data_export": {
+    "description": "启用数据导出功能",
+    "type": "bool",
+    "default": true,
+    "hint": "聊天发 /导出数据 即可在对话里复制备份（无需服务器后台）。管理员可用 /导出数据 文件 写入服务器"
+  },
+  "enable_data_import": {
+    "description": "启用数据导入功能",
+    "type": "bool",
+    "default": true,
+    "hint": "允许通过 /导入数据 或下方备份字段批量恢复历史数据"
+  },
+  "backup_import_hint": {
+    "description": "📥 批量导入备份（重装后恢复用）",
+    "type": "string",
+    "default": "重装前在聊天发 /导出数据 复制 JSON 到记事本。重装后粘贴到下方「JSON 备份导入」并保存；或用 /导出数据 简版 +「简易文本导入」",
+    "obvious_hint": true
+  },
+  "backup_import_json": {
+    "description": "JSON 备份导入",
+    "type": "string",
+    "default": "",
+    "hint": "粘贴 /导出数据 生成的完整 JSON（可含 periods + daily_status）。保存配置后自动导入，同日期会覆盖更新，可重复执行"
+  },
+  "backup_import_text": {
+    "description": "简易文本导入（可选）",
+    "type": "string",
+    "default": "",
+    "hint": "格式见 README「简易文本导入怎么写」。结构：[periods] 每行 开始,结束；[daily] 每行 日期,流量,痛经0-10,用药,备注。例：\n[periods]\n2026-06-30,2026-07-04\n[daily]\n2026-06-30,量多,7,布洛芬,头痛"
+  },
+  "review_provider": {
+    "description": "中间件分析模型（可选，不懂可留空）",
+    "type": "string",
+    "default": "",
+    "obvious_hint": true,
+    "hint": "给插件内部「判断」用的，不是陪聊的那个 AI。用途：① 消息是不是在说经期 ② 有没有在提危险饮食。建议选便宜快的小模型；留空则用 AstrBot 默认模型。你的聊天人设/对话模型不用在这里选，仍在 AstrBot 人设里配置",
+    "_special": "select_provider"
+  },
+  "data_dir": {
+    "description": "数据存储目录",
+    "type": "string",
+    "default": "",
+    "hint": "留空则使用 AstrBot data 目录下的 mcc 子目录",
+    "invisible": true
+  }
+}

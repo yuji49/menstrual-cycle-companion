@@ -1,0 +1,11 @@
+name: menstrual_cycle_companion
+display_name: 生理期的暖心小贴士
+desc: >-
+  生理期数据记录、赛博问诊、语义拦截与 PMS/NSFW 动态锁。
+  ⚠️ 赛博会诊仅供娱乐，请务必谨遵医嘱；免责声明仅在本配置页展示，不会出现在 AI 对话中。
+version: 2.4.0
+author: menstrual-cycle-companion
+repo: ""
+astrbot_version: ">=4.20.1,<5.0.0"
+support_platforms:
+  - all

@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>周期录入</title>
+  <link rel="stylesheet" href="./style.css" />
+</head>
+<body>
+  <h1>周期录入</h1>
+  <p class="subtitle">生理期的暖心小贴士 · 手动录入经期与身体状态</p>
+  <div class="disclaimer-banner" role="note">
+    <strong>赛博会诊免责声明</strong><br />
+    <span id="disclaimerText">赛博会诊，仅供娱乐，请务必谨遵医嘱。</span>
+    <br /><small>此说明仅在本页面展示，不会出现在 AI 对话中。</small>
+  </div>
+
+  <div class="grid">
+    <div class="card">
+      <div class="cal-header">
+        <button type="button" id="prev">←</button>
+        <strong id="monthLabel"></strong>
+        <button type="button" id="next">→</button>
+      </div>
+      <div class="weekdays">
+        <span>日</span><span>一</span><span>二</span><span>三</span>
+        <span>四</span><span>五</span><span>六</span>
+      </div>
+      <div class="days" id="days"></div>
+    </div>
+
+    <div>
+      <div class="card" style="margin-bottom: 0.75rem;">
+        <div class="stat"><label>当前阶段</label><span id="phase">—</span></div>
+        <div class="stat"><label>周期天数</label><span id="dayInCycle">—</span></div>
+        <div id="badges"></div>
+      </div>
+      <div class="card">
+        <strong id="selectedDate"></strong>
+        <form id="statusForm">
+          <label>流量</label>
+          <select name="flow">
+            <option value="">—</option>
+            <option>量少</option>
+            <option>正常</option>
+            <option>量多</option>
+          </select>
+          <label>痛经 (0-10)</label>
+          <input type="number" name="pain_level" min="0" max="10" />
+          <label>用药</label>
+          <input name="medication" placeholder="如：布洛芬" />
+          <label>备注</label>
+          <textarea name="notes" rows="2"></textarea>
+        </form>
+        <div class="actions">
+          <button type="button" id="saveStatus">保存状态</button>
+          <button type="button" class="secondary" id="markStart">标记开始</button>
+          <button type="button" class="secondary" id="markEnd">标记结束</button>
+        </div>
+        <div class="toggle-row">
+          <span>Enable_NSFW_Lock</span>
+          <input type="checkbox" id="nsfwLock" checked />
+        </div>
+        <div class="toggle-row">
+          <span>停止医学建议</span>
+          <input type="checkbox" id="medicalVeto" />
+        </div>
+      </div>
+    </div>
+  </div>
+  <div id="toast"></div>
+  <script type="module" src="./app.js"></script>
+</body>
+</html>
